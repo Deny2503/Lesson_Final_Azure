@@ -1,0 +1,19 @@
+﻿@model Lesson_Final_Azure.Models.ViewModels.SearchViewModel
+
+<h2>Search Images</h2>
+
+<form method="get">
+	<input name="q" value="@Model.Query" placeholder="cats, nature, city..." style="width:320px;" />
+	<button type="submit">Search</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.Query))
+{
+	<h3 style="margin-top:16px;">Results</h3>
+	@await Html.PartialAsync("_ImageGrid", Model.Results)
+}
+else
+{
+	<h3 style="margin-top:16px;">Recommended for you</h3>
+	@await Html.PartialAsync("_ImageGrid", Model.Recommended)
+}

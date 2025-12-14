@@ -1,0 +1,30 @@
+﻿@model Lesson_Final_Azure.Models.ViewModels.MyCollectionsViewModel
+
+<h2>My Collections</h2>
+<a href="/Collections/Create">+ Create</a>
+
+@if (Model.Collections.Any())
+{
+  <ul style="margin-top:12px;">
+  @foreach (var c in Model.Collections)
+  {
+    <li style="margin-bottom:14px;">
+      <b>@c.name</b> (@(c.isPublic ? "Public" : "Private"))<br />
+      <span style="font-size:12px;color:#666;">collectionId: @c.collectionId</span><br />
+      @c.description<br />
+
+      <a href="/Collections/Edit?collectionId=@c.collectionId">Edit</a>
+
+      <form method="post" action="/Collections/Delete" style="display:inline;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="collectionId" value="@c.collectionId" />
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  }
+  </ul>
+}
+else
+{
+  <div style="margin-top:12px;color:#666;">No collections yet.</div>
+}

@@ -1,0 +1,21 @@
+﻿@model Lesson_Final_Azure.Models.ViewModels.PublicCollectionsViewModel
+
+<h2>Public Collections</h2>
+
+<form method="get">
+    <input name="q" value="@Model.Query" placeholder="search collections..." style="width:320px;" />
+    <button type="submit">Search</button>
+</form>
+
+@if (Model.Results.Any())
+{
+    <ul style="margin-top:12px;">
+        @foreach (var c in Model.Results)
+        {
+            <li style="margin-bottom:12px;">
+                <b>@c.name</b> <span style="font-size:12px;color:#666;">by @c.ownerId</span><br />
+                @c.description
+            </li>
+        }
+    </ul>
+}

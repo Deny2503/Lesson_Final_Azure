@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GlobalVisionImages</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" href="/">GlobalVision 🖼️</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link" href="/Search">Search</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/Upload">Upload</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/Collections/My">My collections</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/Collections/Public">Public collections</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/Subscriptions/My">Subscriptions</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/Admin/Moderation">Admin</a></li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto">
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text text-white-50 me-3">
+                                    Signed in as <span class="text-white fw-semibold">@User.Identity!.Name</span>
+                                </span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form method="post" action="/Account/Logout" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" href="/Account/Login">Login</a></li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary btn-sm ms-lg-2" href="/Account/Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top py-3 text-center text-muted bg-white">
+        <div class="container small">
+            © @DateTime.Now.Year GlobalVisionImages
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

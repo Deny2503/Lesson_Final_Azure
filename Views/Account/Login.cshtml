@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    var err = ViewBag.Error as string;
+    var returnUrl = ViewBag.ReturnUrl as string;
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-3">Login</h3>
+
+                @if (!string.IsNullOrWhiteSpace(err))
+                {
+                    <div class="alert alert-danger py-2">@err</div>
+                }
+
+                <form method="post" class="vstack gap-3">
+                    @Html.AntiForgeryToken()
+
+                    <div>
+                        <label class="form-label">Username</label>
+                        <input name="username" class="form-control" placeholder="например, vuth2503" />
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(returnUrl))
+                    {
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100">Sign in</button>
+                </form>
+
+                <hr />
+                <div class="text-muted small">
+                    Нет аккаунта? <a href="/Account/Register">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

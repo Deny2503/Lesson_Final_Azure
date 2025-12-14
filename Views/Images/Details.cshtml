@@ -1,0 +1,68 @@
+﻿@model Lesson_Final_Azure.Models.ViewModels.ImageDetailsViewModel
+
+@if (Model.Image == null)
+{
+    <div>Not found.</div>
+    return;
+}
+
+<h2>@Model.Image.title</h2>
+
+<img src="@Model.Image.blobUrl" style="width:640px; max-width:100%; border-radius:12px;" />
+<div style="margin-top:6px;font-size:12px;color:#666;">
+    Tags: @string.Join(", ", Model.Image.tags)
+</div>
+
+<form method="post" action="/Social/Like" style="margin-top:12px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="imageId" value="@Model.Image.imageId" />
+    <button type="submit">@((Model.LikedByMe) ? "Liked ✅" : $"Like ({Model.Image.likesCount})")</button>
+</form>
+
+<h3 style="margin-top:18px;">Add to collection</h3>
+<form method="post" action="/Collections/AddImage">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="imageId" value="@Model.Image.imageId" />
+    <input name="collectionId" placeholder="Paste your collectionId" style="width:320px;" />
+    <button type="submit">Add</button>
+</form>
+<div style="font-size:12px;color:#666;">(В My Collections видно твои collectionId)</div>
+
+<h3 style="margin-top:18px;">Comments</h3>
+
+<form method="post" action="/Social/Comment">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="imageId" value="@Model.Image.imageId" />
+    <textarea name="text" rows="3" style="width:640px; max-width:100%;"></textarea><br />
+    <button type="submit">Post</button>
+</form>
+
+@if (Model.Comments.Any())
+{
+    <ul style="margin-top:10px;">
+        @foreach (var c in Model.Comments)
+        {
+            <li style="margin-bottom:8px;">
+                <b>@c.userId</b> <span style="font-size:12px;color:#666;">@c.createdAtUtc.ToString("u")</span><br />
+                @c.text
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <div style="margin-top:10px;color:#666;">No comments yet.</div>
+}
+
+<h3 style="margin-top:14px;">Share</h3>
+<div>
+    Link: <input style="width:420px;" readonly value="@Url.Action("Details", "Images", new { imageId = Model.Image.imageId }, Context.Request.Scheme)" />
+</div>
+
+<h3 style="margin-top:14px;">Report</h3>
+<form method="post" action="/Reports/ReportImage">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="imageId" value="@Model.Image.imageId" />
+    <input name="reason" placeholder="Reason..." style="width:320px;" />
+    <button type="submit">Report</button>
+</form>

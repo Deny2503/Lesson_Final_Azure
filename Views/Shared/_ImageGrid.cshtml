@@ -1,0 +1,21 @@
+﻿@model List<Lesson_Final_Azure.Models.ImageDoc>
+
+@if (Model != null && Model.Any())
+{
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:12px;">
+        @foreach (var img in Model)
+        {
+            <div style="width:220px;">
+                <a href="/Images/Details?imageId=@img.imageId">
+                    <img src="@img.blobUrl" style="width:220px; height:160px; object-fit:cover; border-radius:8px;" />
+                </a>
+                <div><b>@img.title</b></div>
+                <div style="font-size:12px;">@string.Join(", ", img.tags)</div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div style="margin-top:12px;color:#666;">Nothing yet.</div>
+}

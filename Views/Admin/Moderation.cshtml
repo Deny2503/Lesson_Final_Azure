@@ -1,0 +1,68 @@
+﻿@model List<Lesson_Final_Azure.Models.ImageDoc>
+@{
+    var reports = ViewBag.Reports as List<Lesson_Final_Azure.Models.ReportDoc> ?? new();
+}
+
+<h2>Admin Moderation</h2>
+
+<h3>Open reports</h3>
+@if (reports.Any())
+{
+    <ul>
+        @foreach (var r in reports)
+        {
+            <li>
+                <b>@r.targetType</b> @r.targetId | by <b>@r.reporterUserId</b> | @r.reason
+                <span style="font-size:12px;color:#666;">@r.createdAtUtc.ToString("u")</span>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <div style="color:#666;">No open reports.</div>
+}
+
+<h3 style="margin-top:16px;">Flagged images</h3>
+
+@if (Model.Any())
+{
+    @foreach (var img in Model)
+    {
+        <div style="border:1px solid #ddd; padding:10px; border-radius:10px; margin-bottom:12px;">
+            <img src="@img.blobUrl" style="width:360px; max-width:100%; border-radius:10px;" />
+            <div>
+                <b>@img.title</b> | owner: <b>@img.ownerId</b> |
+                adult=@img.adultScore.ToString("F2"), racy=@img.racyScore.ToString("F2")
+            </div>
+            @if (img.isBlocked)
+            {
+                <div style="color:red;">BLOCKED: @img.blockedReason</div>
+                <form method="post" action="/Admin/UnblockImage">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="imageId" value="@img.imageId" />
+                    <button type="submit">Unblock</button>
+                </form>
+            }
+            else
+            {
+                <form method="post" action="/Admin/BlockImage">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="imageId" value="@img.imageId" />
+                    <input name="reason" placeholder="Reason..." style="width:260px;" />
+                    <button type="submit">Block</button>
+                </form>
+            }
+
+            <form method="post" action="/Admin/BanUser" style="margin-top:6px;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="userId" value="@img.ownerId" />
+                <button type="submit">Ban owner</button>
+            </form>
+        </div>
+    }
+}
+else
+{
+    <div style="color:#666;">No flagged images.</div>
+}

@@ -1,0 +1,39 @@
+﻿@model Lesson_Final_Azure.Models.ViewModels.UploadViewModel
+
+<h2>Upload</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+  <div style="color:red;">@Model.Error</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.Success))
+{
+  <div style="color:green;">@Model.Success</div>
+}
+
+<form method="post" enctype="multipart/form-data">
+  @Html.AntiForgeryToken()
+
+  <div>
+    <label>Title:</label>
+    <input name="Title" value="@Model.Title" />
+  </div>
+
+  <div>
+    <label>Public:</label>
+    <input type="checkbox" name="IsPublic" value="true" checked />
+  </div>
+
+  <div>
+    <input type="file" name="File" accept="image/*" />
+  </div>
+
+  <button type="submit">Upload</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.UploadedUrl))
+{
+  <h3>Result</h3>
+  <img src="@Model.UploadedUrl" style="width:420px; border-radius:10px;" />
+  <div>Tags: @string.Join(", ", Model.Tags)</div>
+}
